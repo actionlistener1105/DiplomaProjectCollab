@@ -37,10 +37,10 @@ public class CreditAccountTest {
     }
 
     @Test
-    void constructorShouldCheckInitialBalance() {
-        // Баг: по контракту должно быть исключение, а объект создаётся c отрицательным балансом
-        CreditAccount ca = new CreditAccount(-100, 50, 15);
-        assertEquals(0, ca.getBalance());
+    public void constructorShouldCheckInitialBalance() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            new CreditAccount(-100, 50, 15);
+        });
     }
 
     @Test
