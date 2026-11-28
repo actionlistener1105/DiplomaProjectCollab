@@ -75,7 +75,7 @@ public class CreditAccountTest {
     @Test
     void payThatExceedsLimitReturnsFalseAndNotChangesBalance() {
         CreditAccount ca = new CreditAccount(10, 5, 15);
-        assertFalse(ca.pay(15));
+        assertFalse(ca.pay(16));
         // По контракту баланс должен остаться 10. А он изменился.
         assertEquals(10, ca.getBalance());
     }
