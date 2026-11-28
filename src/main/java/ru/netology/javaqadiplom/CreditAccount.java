@@ -16,8 +16,29 @@ public class CreditAccount extends Account {
      * @param creditLimit - неотрицательное число, максимальная сумма которую можно задолжать банку
      * @param rate - неотрицательное число, ставка кредитования для расчёта долга за отрицательный баланс
      */
+//    public CreditAccount(int initialBalance, int creditLimit, int rate) {
+//        if (rate < 0) {
+//            throw new IllegalArgumentException(
+//                    "Накопительная ставка не может быть отрицательной, а у вас: " + rate
+//            );
+//        }
+//        this.balance = initialBalance;
+//        this.creditLimit = creditLimit;
+//        this.rate = rate;
+//    }
+
     public CreditAccount(int initialBalance, int creditLimit, int rate) {
-        if (rate <= 0) {
+        if (initialBalance < 0) {
+            throw new IllegalArgumentException(
+                    "Начальный баланс не может быть отрицательным, а у вас: " + initialBalance
+            );
+        }
+        if (creditLimit < 0) {
+            throw new IllegalArgumentException(
+                    "Кредитный лимит не может быть отрицательным, а у вас: " + creditLimit
+            );
+        }
+        if (rate < 0) {
             throw new IllegalArgumentException(
                     "Накопительная ставка не может быть отрицательной, а у вас: " + rate
             );
