@@ -45,9 +45,9 @@ public class CreditAccountTest {
 
     @Test
     void constructorShouldCheckCreditLimit() {
-        // Баг: можно задать отрицательный лимит
-        CreditAccount ca = new CreditAccount(100, -50, 15);
-        assertEquals(0, ca.getCreditLimit());
+        assertThrows(IllegalArgumentException.class, () -> {
+            new CreditAccount(100, -50, 15);
+        });
     }
 
     // --- pay() ---
