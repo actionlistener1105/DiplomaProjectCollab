@@ -103,7 +103,7 @@ public class CreditAccountTest {
     void yearChangeForPositiveBalanceShouldBeZero() {
         CreditAccount ca = new CreditAccount(200, 50, 15);
         // По описанию задания при положительном балансе результат — 0.
-        assertEquals(0, ca.yearChange()); // если тест упадёт — это фиксация бага
+        assertEquals(0, ca.yearChange());
     }
 
     @Test
