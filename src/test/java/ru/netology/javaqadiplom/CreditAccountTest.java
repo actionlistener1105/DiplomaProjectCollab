@@ -98,24 +98,23 @@ public class CreditAccountTest {
     }
 
     // --- yearChange() ---
-    // Считает для любого значения, в том числе для положительного.
     @Test
     void yearChangeForPositiveBalanceShouldBeZero() {
         CreditAccount ca = new CreditAccount(200, 50, 15);
-        // По описанию задания при положительном балансе результат — 0.
-        assertEquals(0, ca.yearChange()); // если тест упадёт — это фиксация бага
+        assertEquals(0, ca.yearChange());
     }
 
     @Test
     void yearChangeForNegativeBalance() {
-        CreditAccount ca = new CreditAccount(-200, 50, 15);
+        CreditAccount ca = new CreditAccount(0, 500, 15);
+        ca.pay(200);
         assertEquals(-30, ca.yearChange());
     }
 
     @Test
     void yearChangeWithSmallNegativeBalance() {
-        CreditAccount ca = new CreditAccount(-99, 50, 15);
-        // В Java: -99 / 100 == 0, поэтому результат 0
-        assertEquals(-14.85, ca.yearChange());
+        CreditAccount ca = new CreditAccount(0, 500, 15);
+        ca.pay(99);
+        assertEquals(-14, ca.yearChange());
     }
 }
