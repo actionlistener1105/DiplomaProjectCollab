@@ -29,15 +29,12 @@ public class SavingAccountTest {
 
     @Test
     public void shouldThrowExceptionIfMinBalanceIsNegative() {
-        SavingAccount account = new SavingAccount(2_000, -1_000, 10_000, 5);
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            new SavingAccount(2_000, -1_000, 10_000, 5);
+        });
 
-        assertEquals(2_000, account.getBalance());
-        assertEquals(-1_000, account.getMinBalance());
-        assertEquals(10_000, account.getMaxBalance());
-        assertEquals(5, account.getRate());
     }
 
-    // Тест проходит, если выброшено исключение
     @Test
     public void shouldThrowExceptionIfMinBalanceOrMaxBalanceOrInitialBalanceIsNegative() {
         int initialBalance = 2_000;
@@ -59,19 +56,13 @@ public class SavingAccountTest {
         }
     }
 
-
-    // Тест проходит в случае ошибки. Тест падает, если все правильно и выпадает эксепшн.
     @Test
     public void shouldCreateAccountIfMinBalanceMoreThanMaxBalance() {
-        SavingAccount account = new SavingAccount(2_000, 10_000, 1_000, 5);
-
-        assertEquals(2_000, account.getBalance());
-        assertEquals(10_000, account.getMinBalance());
-        assertEquals(1_000, account.getMaxBalance());
-        assertEquals(5, account.getRate());
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            new SavingAccount(2_000, -1_000, 10_000, 5);
+        });
     }
 
-    // Тест проходит в случае эксепшена (так и должно быть)
     @Test
     void shouldThrowExceptionIfMinBalanceIsGreaterThanMaxBalance() {
         IllegalArgumentException e = Assertions.assertThrows(
@@ -81,18 +72,13 @@ public class SavingAccountTest {
         assertEquals("Минимальный баланс не может быть больше максимального", e.getMessage());
     }
 
-    // Тест проходит, если есть ошибка.
     @Test
     public void shouldThrowExceptionIfInitialBalanceLessThanMinBalance() {
-        SavingAccount account = new SavingAccount(500, 1_000, 10_000, 5);
-
-        assertEquals(500, account.getBalance());
-        assertEquals(1_000, account.getMinBalance());
-        assertEquals(10_000, account.getMaxBalance());
-        assertEquals(5, account.getRate());
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            new SavingAccount(500, 1_000, 10_000, 5);
+        });
     }
 
-    // Тест проходит в случае эксепшена
     @Test
     public void shouldThrowExceptionIfInitialBalanceLessThanMinOrMoreThanMaxBalance() {
         IllegalArgumentException e = Assertions.assertThrows(
@@ -103,15 +89,11 @@ public class SavingAccountTest {
 
     }
 
-    // Тест проходит, если ошибка. Тест падает, если срабатывает эксепшн - так и должно быть.
     @Test
     public void shouldThrowExceptionIfInitialBalanceMoreThanMaxBalance() {
-        SavingAccount account = new SavingAccount(15_000, 1_000, 10_000, 5);
-
-        assertEquals(15_000, account.getBalance());
-        assertEquals(1_000, account.getMinBalance());
-        assertEquals(10_000, account.getMaxBalance());
-        assertEquals(5, account.getRate());
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            new SavingAccount(15_000, 1_000, 10_000, 5);
+        });
     }
 
     // Тесты пополнения (add)
