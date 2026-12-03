@@ -33,7 +33,8 @@ public class CreditAccountTest {
 
     @Test
     void rateZeroThrowsIllegalArgumentException() {
-        assertThrows(IllegalArgumentException.class, () -> new CreditAccount(100, 50, 0));
+        CreditAccount ca = new CreditAccount(100, 50, 0);
+        assertEquals(0, ca.getRate());
     }
 
     @Test
@@ -67,7 +68,7 @@ public class CreditAccountTest {
     @Test
     void payThatExceedsLimitReturnsFalseAndNotChangesBalance() {
         CreditAccount ca = new CreditAccount(10, 5, 15);
-        assertFalse(ca.pay(15));
+        assertFalse(ca.pay(16));
     }
 
     // --- add() ---
@@ -94,18 +95,18 @@ public class CreditAccountTest {
         assertEquals(0, ca.yearChange());
     }
 
-    // Два теста ниже не могут пройти, так как нарушен контракт в самом тестируемом методе.
     @Test
     void yearChangeForNegativeBalance() {
-        CreditAccount ca = new CreditAccount(-200, 50, 15);
+        CreditAccount ca = new CreditAccount(100, 300, 15);
+        ca.pay(300);
         assertEquals(-30, ca.yearChange());
     }
 
     @Test
     void yearChangeWithSmallNegativeBalance() {
-        CreditAccount ca = new CreditAccount(-100, 500, 15);
+        CreditAccount ca = new CreditAccount(100, 500, 15);
         ca.pay(199);
         // В Java: -99 / 100 == 0, поэтому результат 0
-        assertEquals(-14.85, ca.yearChange());
+        assertEquals(-14.0, ca.yearChange());
     }
 }

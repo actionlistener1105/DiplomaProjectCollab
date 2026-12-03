@@ -54,7 +54,7 @@ public class CreditAccount extends Account {
         if (amount <= 0) {
             return false;
         }
-        if (balance - amount >= creditLimit) { // Согласно контракту в конструкторе, мы никогда не получим отрицательное число.
+        if (balance - amount >= -creditLimit) {
             balance -= amount;
             return true;
         }
@@ -92,8 +92,6 @@ public class CreditAccount extends Account {
      * @return
      */
 
-    // Этот метод никогда не сработает, так как мы не можем установить отрицательный начальный баланс.
-    // мы не можем получить отрицательное число тратя деньги на счете.
     @Override
     public int yearChange() {
         if (balance >= 0) {
