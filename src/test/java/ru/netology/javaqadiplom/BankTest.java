@@ -8,6 +8,7 @@ public class BankTest {
     @Test
     public void shouldTransferSuccessfully() {
         Bank bank = new Bank();
+        // Проверка корректного списания с одного счета и зачисления на другой
         SavingAccount from = new SavingAccount(2_000, 1_000, 10_000, 5);
         SavingAccount to = new SavingAccount(2_000, 1_000, 10_000, 5);
 
@@ -21,6 +22,7 @@ public class BankTest {
     @Test
     public void shouldNotTransferIfAmountIsNegativeOrZero() {
         Bank bank = new Bank();
+        // Проверяет защиты от некорректной суммы перевода
         SavingAccount from = new SavingAccount(2_000, 1_000, 10_000, 5);
         SavingAccount to = new SavingAccount(2_000, 1_000, 10_000, 5);
 
@@ -62,6 +64,7 @@ public class BankTest {
     @Test
     public void shouldNotTransferToSameAccount() {
         Bank bank = new Bank();
+        // Проверка запрета перевода денег с счёта на него же самого и неизменности баланса
         SavingAccount account = new SavingAccount(2_000, 1_000, 10_000, 5);
 
         boolean result = bank.transfer(account, account, 500);
