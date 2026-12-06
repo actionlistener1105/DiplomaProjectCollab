@@ -14,13 +14,19 @@ public class Bank {
      * @param amount - сумма перевода
      * @return - true если операция прошла успешно, false иначе
      */
+
     public boolean transfer(Account from, Account to, int amount) {
-        if (amount <= 0) {
+        if (amount <= 0 || from == to) {
             return false;
         }
         if (from.pay(amount)) {
-            to.add(amount);
+            if (to.add(amount)) {
+                return true;
+            } else {
+                from.add(amount);
+                return false;
+            }
         }
-        return true;
+        return false;
     }
 }
